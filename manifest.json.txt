@@ -1,0 +1,9 @@
+{
+  "name": "400-Hour Medical Corps Timer",
+  "short_name": "400h Timer",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b2e1f",
+  "theme_color": "#0b2e1f",
+  "icons": []
+}

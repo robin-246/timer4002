@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: #0b2e1f; /* deep military green */
+    color: #e8efe6;
+}
+
+.container {
+    text-align: center;
+    margin-top: 10vh;
+}
+
+.emblem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cross {
+    width: 50px;
+    height: 50px;
+    background: #bd1f1f;
+    position: relative;
+    border-radius: 6px;
+}
+
+.cross::before,
+.cross::after {
+    content: "";
+    position: absolute;
+    background: #bd1f1f;
+    border-radius: 6px;
+}
+
+.cross::before {
+    width: 50px;
+    height: 14px;
+    top: 18px;
+    left: 0;
+}
+
+.cross::after {
+    width: 14px;
+    height: 50px;
+    left: 18px;
+    top: 0;
+}
+
+.corps-text {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    letter-spacing: 1px;
+}
+
+.title {
+    margin-top: 30px;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    color: #d7e6d0;
+}
+
+.timer-display {
+    font-size: 3rem;
+    margin: 30px 0;
+    letter-spacing: 3px;
+    font-weight: 600;
+    color: #fafdf9;
+}
+
+.btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn {
+    background: #234f38;
+    border: none;
+    padding: 12px 26px;
+    border-radius: 6px;
+    font-size: 1rem;
+    color: #e7f8ee;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn:hover {
+    background: #2e6b4a;
+}
+
+.btn:active {
+    background: #1a3c2b;
+}

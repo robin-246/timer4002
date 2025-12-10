@@ -1,0 +1,48 @@
+let totalSeconds = 400 * 3600; // 400 hours
+let timerInterval = null;
+
+// Restore previous state
+if (localStorage.getItem("remaining")) {
+    totalSeconds = parseInt(localStorage.getItem("remaining"));
+}
+
+updateDisplay();
+
+// Format & render display
+function updateDisplay() {
+    let hrs = Math.floor(totalSeconds / 3600);
+    let mins = Math.floor((totalSeconds % 3600) / 60);
+    let secs = totalSeconds % 60;
+
+    document.getElementById("timer").textContent =
+        `${String(hrs).padStart(3, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+// Timer ticking function
+function tick() {
+    if (totalSeconds > 0) {
+        totalSeconds--;
+        updateDisplay();
+        localStorage.setItem("remaining", totalSeconds);
+    } else {
+        clearInterval(timerInterval);
+    }
+}
+
+// Controls
+document.getElementById("startBtn").onclick = () => {
+    if (!timerInterval) timerInterval = setInterval(tick, 1000);
+};
+
+document.getElementById("pauseBtn").onclick = () => {
+    clearInterval(timerInterval);
+    timerInterval = null;
+};
+
+document.getElementById("resetBtn").onclick = () => {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    totalSeconds = 400 * 3600;
+    updateDisplay();
+    localStorage.setItem("remaining", totalSeconds);
+};
